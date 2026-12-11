@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, fix the labeled ground set $X_n=\\{0,1,\\ldots,n-1\\}$.",
+      "id": "labeled-domain",
+      "lean_fragment": "let n := k + 1\n        let Ground := Fin n\n        let allFamilies : Finset (Finset (Finset Ground)) :=\n          (Finset.univ : Finset Ground).powerset.powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex geometry on $X_n$ is a family $\\mathcal G$ of subsets of $X_n$ that contains $\\varnothing$, is closed under binary intersections, and has an extension axiom. For every $A\\in\\mathcal G$ with $A\\ne X_n$, some $x\\in X_n\\setminus A$ satisfies $A\\cup\\{x\\}\\in\\mathcal G$.",
+      "id": "convex-geometry",
+      "lean_fragment": "let isConvexGeometry (family : Finset (Finset Ground)) : Prop :=\n          ∅ ∈ family ∧\n            (∀ A B : Finset Ground, A ∈ family → B ∈ family → A ∩ B ∈ family) ∧\n            (∀ A : Finset Ground, A ∈ family → A ≠ Finset.univ →\n              ∃ x : Ground, x ∉ A ∧ insert x A ∈ family)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full power set is one such family, so $c_n>0$.",
+      "id": "positive-total-count",
+      "lean_fragment": "let allFamilies : Finset (Finset (Finset Ground)) :=\n          (Finset.univ : Finset Ground).powerset.powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A geometry is primitive if it cannot be obtained as a nontrivial resolution in the authors' sense. A nontrivial resolution has a base with at least two points and at least one fiber with at least two points. Equivalently, by the paper's closed-set criterion for shrinkability, $\\mathcal G$ is primitive if no subset $S\\subseteq X_n$ with $1<|S|<n$ satisfies both of the following conditions.",
+      "id": "primitivity-and-size",
+      "lean_fragment": "let isPrimitive (family : Finset (Finset Ground)) : Prop :=\n          ¬ ∃ S : Finset Ground, 1 < S.card ∧ S.card < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $G\\in\\mathcal G$, if $G\\cap S\\ne S$, then $G\\setminus S\\in\\mathcal G$.",
+      "id": "shrinkability-first-condition",
+      "lean_fragment": "(∀ G : Finset Ground, G ∈ family → G ∩ S ≠ S → G \\ S ∈ family)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $G,H\\in\\mathcal G$, if $G\\cap S\\ne\\varnothing$ and $G\\setminus S\\in\\mathcal G$, then $(G\\setminus S)\\cup(H\\cap S)\\in\\mathcal G$.",
+      "id": "shrinkability-second-condition",
+      "lean_fragment": "(∀ G H : Finset Ground, G ∈ family → H ∈ family →\n              G ∩ S ≠ ∅ → G \\ S ∈ family → (G \\ S) ∪ (H ∩ S) ∈ family)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_n$ count all convex geometries on $X_n$, and let $p_n$ count the primitive ones. Each distinct family of convex sets on $X_n$ is counted once, even if two such families are isomorphic.",
+      "id": "labeled-counts",
+      "lean_fragment": "let geometries := allFamilies.filter isConvexGeometry\n        let primitiveGeometries := geometries.filter isPrimitive\n        (primitiveGeometries.card : ℝ) / (geometries.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the proportion of primitive geometries tend to one?\n$$\\lim_{n\\to\\infty}\\frac{p_n}{c_n}=1\\;?$$",
+      "id": "limit-equals-one",
+      "lean_fragment": "(primitiveGeometries.card : ℝ) / (geometries.card : ℝ))\n      Filter.atTop\n      (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
+  "reading": {
+    "en": {
+      "contribution": "The formal target counts every distinct convex set family separately, represents primitivity by the absence of a shrinkable subset, and asks whether the resulting real proportion tends to one.",
+      "credit": "Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta, and Stephen Watson posed this labeled question in Section Six of Resolutions of Convex Geometries. They also proved the closed-set criterion for shrinkability used in the formal target.",
+      "motivation": "The question asks whether, as the size of a labeled ground set increases, a uniformly chosen convex geometry is primitive with probability tending to one.",
+      "statement": "For each positive integer $n$, fix the labeled ground set $X_n=\\{0,1,\\ldots,n-1\\}$. Let $c_n$ count all convex geometries on $X_n$, and let $p_n$ count the primitive ones. Each distinct family of convex sets on $X_n$ is counted once, even if two such families are isomorphic. Does the proportion of primitive geometries tend to one?\n$$\\lim_{n\\to\\infty}\\frac{p_n}{c_n}=1\\;?$$",
+      "title": "Are almost all labeled convex geometries primitive?"
+    },
+    "zh": {
+      "contribution": "形式化命题分别计数每个不同的凸集族，借助不存在可收缩子集来表达原始性，并询问原始者占全部凸几何的实数比例是否趋于一。",
+      "credit": "多梅尼科·坎托内、让-保罗·杜瓦尼翁、阿尔菲奥·贾尔洛塔和斯蒂芬·沃森在《凸几何的分解》第六节第四项提出有标号情形。他们对可收缩性的闭集刻画用于形式化命题。",
+      "motivation": "在固定的标号基集上等概率抽取凸几何。本题询问当基集不断增大时，抽到原始凸几何的概率是否趋于一。",
+      "statement": "对每个正整数 $n$，固定带标号的基集 $X_n=\\{0,1,\\ldots,n-1\\}$。记 $c_n$ 为 $X_n$ 上全部凸几何的个数，$p_n$ 为其中原始凸几何的个数。基集上的凸集族只要不同，就分别计数，即使它们彼此同构。原始凸几何的比例是否趋于一？\n$$\\lim_{n\\to\\infty}\\frac{p_n}{c_n}=1\\;?$$",
+      "title": "几乎所有有标号凸几何都是原始的吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073354-E0CF-AlmostAllLabeledConvexGeometriesArePrimitive",
+  "review_scope": {
+    "boundary_cases": "The size shift starts at one. Every geometry at size one or two is primitive because no subset has the required strict sizes.",
+    "correspondence": {
+      "conclusion": "The real quotient with primitive geometries in the numerator and all geometries in the denominator converges to one as size tends to infinity.",
+      "correspondence": "Two finite powersets enumerate candidates, two filters implement the source predicates, and convergence along the natural-number index increased by one has the stated asymptotic meaning.",
+      "definitions": "Definition Two dot One gives the finite convex geometry axioms. Definitions Three dot One, Three dot Six and Three dot Seven and Theorem Three dot Eight identify primitivity by absence of an eligible shrinkable subset.",
+      "hypotheses": "The ground set has arbitrary positive size. Sets and set families use the fixed labels, and only families satisfying the source axioms are included. The full powerset supplies a nonzero denominator.",
+      "reviewer": "site-review-1C-ZP5nWVRRppcPEgm7-sUAa9JRwpXiBzFaXVGjc5G0",
+      "scope": "The target is the labeled part explicitly distinguished by the authors. The companion part counts isomorphism classes, and the earlier affine questions ask for geometric characterizations.",
+      "source_statement": "Section Six, fourth item of the first arXiv version explicitly asks whether the fraction of primitive convex geometries on a labeled ground set tends to one."
+    },
+    "dependencies": "The source definitions and the equivalence in Theorem Three dot Eight justify the primitivity test. Finite powersets, filters, cardinalities and real convergence express the statement in Lean.",
+    "domains": "Positive sizes index a fixed finite label set. Subsets and families are finite sets over those labels, and the ratio is taken in the real numbers.",
+    "nonvacuity": "The full powerset satisfies the three convex geometry axioms at every size, so each denominator counts at least one family.",
+    "preparer": "site-publication-a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
+    "reviewer": "site-review-1C-ZP5nWVRRppcPEgm7-sUAa9JRwpXiBzFaXVGjc5G0",
+    "source_sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196",
+    "target_digest": "8bb94242773d476f715be446aeed5aa8d3dabd00cd9e50a914a8b837ca974bd6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domenico Cantone",
+      "Jean-Paul Doignon",
+      "Alfio Giarlotta",
+      "Stephen Watson"
+    ],
+    "locator": "Section Six, fourth item, labeled case, printed page twenty-seven",
+    "path": "README.md",
+    "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the labeled question. Their theorem characterizing shrinkable subsets supplies the equivalent primitivity criterion used in the formal statement.",
+    "revision": "a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
+    "sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196"
+  },
+  "source_digest": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196",
+  "sources": {
+    "README.md": {
+      "sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    Filter.Tendsto\n      (fun k : ℕ =>\n        let n := k + 1\n        let Ground := Fin n\n        let allFamilies : Finset (Finset (Finset Ground)) :=\n          (Finset.univ : Finset Ground).powerset.powerset\n        let isConvexGeometry (family : Finset (Finset Ground)) : Prop :=\n          ∅ ∈ family ∧\n            (∀ A B : Finset Ground, A ∈ family → B ∈ family → A ∩ B ∈ family) ∧\n            (∀ A : Finset Ground, A ∈ family → A ≠ Finset.univ →\n              ∃ x : Ground, x ∉ A ∧ insert x A ∈ family)\n        let isPrimitive (family : Finset (Finset Ground)) : Prop :=\n          ¬ ∃ S : Finset Ground, 1 < S.card ∧ S.card < n ∧\n            (∀ G : Finset Ground, G ∈ family → G ∩ S ≠ S → G \\ S ∈ family) ∧\n            (∀ G H : Finset Ground, G ∈ family → H ∈ family →\n              G ∩ S ≠ ∅ → G \\ S ∈ family → (G \\ S) ∪ (H ∩ S) ∈ family)\n        let geometries := allFamilies.filter isConvexGeometry\n        let primitiveGeometries := geometries.filter isPrimitive\n        (primitiveGeometries.card : ℝ) / (geometries.card : ℝ))\n      Filter.atTop\n      (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "8bb94242773d476f715be446aeed5aa8d3dabd00cd9e50a914a8b837ca974bd6"
+  },
+  "target_id": "proposition"
+}

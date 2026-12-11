@@ -24,6 +24,30 @@
           "value": "本题询问从固定标号集上的全部凸几何中等概率抽取一个凸几何时，它为原始凸几何的概率是否随基集大小增长而趋于一。"
         }
       },
+      "review": {
+        "boundary_cases": "The size shift starts at one. Every geometry at size one or two is primitive because no subset has the required strict sizes.",
+        "correspondence": {
+          "conclusion": "The real quotient with primitive geometries in the numerator and all geometries in the denominator converges to one as size tends to infinity.",
+          "correspondence": "Two finite powersets enumerate candidates, two filters implement the source predicates, and convergence along the natural-number index increased by one has the stated asymptotic meaning.",
+          "definitions": "Definition Two dot One gives the finite convex geometry axioms. Definitions Three dot One, Three dot Six and Three dot Seven and Theorem Three dot Eight identify primitivity by absence of an eligible shrinkable subset.",
+          "hypotheses": "The ground set has arbitrary positive size. Sets and set families use the fixed labels, and only families satisfying the source axioms are included. The full powerset supplies a nonzero denominator.",
+          "reviewer": "site-review-1C-ZP5nWVRRppcPEgm7-sUAa9JRwpXiBzFaXVGjc5G0",
+          "scope": "The target is the labeled part explicitly distinguished by the authors. The companion part counts isomorphism classes, and the earlier affine questions ask for geometric characterizations.",
+          "source_statement": "Section Six, fourth item of the first arXiv version explicitly asks whether the fraction of primitive convex geometries on a labeled ground set tends to one."
+        },
+        "dependencies": "The source definitions and the equivalence in Theorem Three dot Eight justify the primitivity test. Finite powersets, filters, cardinalities and real convergence express the statement in Lean.",
+        "domains": "Positive sizes index a fixed finite label set. Subsets and families are finite sets over those labels, and the ratio is taken in the real numbers.",
+        "evidence": {
+          "audit_sha256": "336668fe96d5c47823ffaa59abf3e11ef0a4135326021c4bf44bd764f406fb98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75dc098ec52e83fd4c6f5e073fa76df16864e83befd728d2e3fcd6b445a9803a"
+        },
+        "nonvacuity": "The full powerset satisfies the three convex geometry axioms at every size, so each denominator counts at least one family.",
+        "preparer": "site-publication-a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
+        "reviewer": "site-review-1C-ZP5nWVRRppcPEgm7-sUAa9JRwpXiBzFaXVGjc5G0",
+        "source_sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196",
+        "target_digest": "8bb94242773d476f715be446aeed5aa8d3dabd00cd9e50a914a8b837ca974bd6"
+      },
       "source": {
         "authors": [
           "Domenico Cantone",
@@ -37,7 +61,7 @@
         "revision": "a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
         "sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bb94242773d476f715be446aeed5aa8d3dabd00cd9e50a914a8b837ca974bd6"
     }
   }
