@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero represents size one, so the ground set is never empty.",
+      "clause": "labeled-domain",
+      "conclusion": "The successive powersets enumerate every subset and then every family of subsets of the fixed labeled ground set.",
+      "definitions": "The type of finite labels gives exactly the zero-based labels named in the manuscript.",
+      "dependencies": "Finite sets and their powerset operation suffice for enumerating labeled candidates.",
+      "hypotheses": "The size is strictly positive because it equals the natural-number index increased by one.",
+      "nonvacuity": "The outer powerset includes the full powerset as a candidate family at every index.",
+      "quantifiers": "The statement fixes one labeled ground set for every positive integer size in the sequence.",
+      "scope_and_credit": "A canonical fixed label set expresses the labeled case expressly posed by the four source authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire ground set is exempt from extension. Starting at the empty set and iterating extensions reaches it in finitely many steps.",
+      "clause": "convex-geometry",
+      "conclusion": "The intersection is a member, and inserting the specified new point into a proper member produces another member.",
+      "definitions": "A convex geometry contains the empty subset, is closed under binary intersection and admits the required single-point extensions.",
+      "dependencies": "Definition Two dot One and the immediately following paragraph supply the axioms and explain why the full ground set is a member.",
+      "hypotheses": "Both intersected sets belong to the same family. For extension the given member must differ from the whole ground set.",
+      "nonvacuity": "The full powerset satisfies all three axioms, including extension by any point outside a proper member.",
+      "quantifiers": "The intersection rule ranges over every pair of members, and the extension rule asks for some new point for every proper member.",
+      "scope_and_credit": "The predicates implement the general finite convex geometries of Cantone, Doignon, Giarlotta, and Watson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness works at size one, where the full powerset contains the empty set and the singleton ground set.",
+      "clause": "positive-total-count",
+      "conclusion": "The full powerset witnesses a strictly positive count and ensures the real quotient has a nonzero denominator.",
+      "definitions": "The total count is the cardinality of the finite collection of families satisfying all three axioms.",
+      "dependencies": "The witness uses the candidate enumeration, finiteness, and the axioms in Definition Two dot One.",
+      "hypotheses": "A proper subset of the finite ground set omits a point, so the extension rule applies to it in the full powerset.",
+      "nonvacuity": "At least one filtered candidate exists at every index because the full powerset itself qualifies.",
+      "quantifiers": "For every positive size the candidate enumeration includes the full powerset, which passes the convex geometry filter.",
+      "scope_and_credit": "Positivity explains why the source proportion is well defined throughout the original question’s domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and full-ground-set candidates are excluded. There are no eligible candidates at sizes one and two.",
+      "clause": "primitivity-and-size",
+      "conclusion": "Absence of such a subset is equivalent to primitivity by the source definitions and the closed-set criterion.",
+      "definitions": "A nontrivial resolution has at least two base points and a fiber of at least two points. A shrinkable subset is such a fiber.",
+      "dependencies": "Definitions Three dot One, Three dot Six and Three dot Seven and both directions of Theorem Three dot Eight justify the equivalence.",
+      "hypotheses": "The family is a convex geometry, and a candidate subset must have strictly more than one point and fewer points than the ground set.",
+      "nonvacuity": "From size three onward proper subsets can meet the size bounds. Their shrinkability depends on the family.",
+      "quantifiers": "The negated existential excludes any subset of eligible size satisfying both closed-set conditions for a given geometry.",
+      "scope_and_credit": "The four authors supply the definition and the equivalent closed-set criterion for an individual geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disjoint members satisfy the premise and remain unchanged. A member containing the candidate does not trigger the rule.",
+      "clause": "shrinkability-first-condition",
+      "conclusion": "Under those premises, removing the candidate from the member yields another member of the family.",
+      "definitions": "Intersection identifies the part of the candidate in the member, and difference removes the candidate from the member.",
+      "dependencies": "Theorem Three dot Eight uses this closed-set property jointly with the second property.",
+      "hypotheses": "The set belongs to the family, and its intersection with the candidate differs from the entire candidate.",
+      "nonvacuity": "For an eligible candidate, the empty member is disjoint from the candidate and meets the premise.",
+      "quantifiers": "The first condition ranges over every member of the convex family for the same candidate subset.",
+      "scope_and_credit": "The four source authors proved this property as part of the shrinkability characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second set may be disjoint from the candidate. In that case the union equals the already closed outside part.",
+      "clause": "shrinkability-second-condition",
+      "conclusion": "The union of the specified outside and inside parts must belong to the same convex family.",
+      "definitions": "The proposed member uses the first set outside the candidate and the second set inside the candidate.",
+      "dependencies": "Theorem Three dot Eight uses the exact conjunction of both closed-set properties to characterize shrinkability.",
+      "hypotheses": "Both sets are members. The first meets the candidate and remains a member after removal of the candidate.",
+      "nonvacuity": "In the full powerset example the first member can be the candidate itself, thus meeting both premises.",
+      "quantifiers": "The second condition ranges over every ordered pair of members, allowing equality, for the same candidate subset.",
+      "scope_and_credit": "The four authors proved this local equivalence, which supplies the predicate used in the counting question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The counts are finite. At sizes one and two all geometries are primitive by the strict bounds on a shrinkable fiber.",
+      "clause": "labeled-counts",
+      "conclusion": "The quotient has the primitive count as numerator and the total number of convex geometries as denominator.",
+      "definitions": "The first filter keeps convex geometries. The second selects primitive ones from that collection. The cardinalities are taken as real numbers in the ratio.",
+      "dependencies": "The finite filters use the family enumeration, the convexity axioms, and the closed-set test for primitivity.",
+      "hypotheses": "Both counts use the same fixed labels. Distinct convex set families on those labels are counted separately even when isomorphic.",
+      "nonvacuity": "The full powerset qualifies as a convex geometry at every positive size, so the denominator cannot be zero.",
+      "quantifiers": "At each positive size the total counts all qualifying families, and the numerator counts the primitive subcollection.",
+      "scope_and_credit": "The authors distinguish labeled counts from the companion subquestion, in which each isomorphism class receives equal weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero covers the first positive size, and modifying finitely many initial terms does not affect convergence.",
+      "clause": "limit-equals-one",
+      "conclusion": "The proposition affirms convergence to one as size grows without bound. The workspace accepts a proof of the proposition or of its negation.",
+      "definitions": "The sequence consists of the real-valued ratios at the sizes given by the natural-number index increased by one.",
+      "dependencies": "The statement combines finite counting with real convergence from the natural-number at-top filter to the neighborhood filter at one.",
+      "hypotheses": "Each ratio uses finite counts over its chosen size and has a nonzero denominator.",
+      "nonvacuity": "The full powerset witness ensures a defined density for every positive size in the infinite sequence.",
+      "quantifiers": "For every positive real tolerance there is an index after which every ratio lies within that tolerance of one.",
+      "scope_and_credit": "The four authors pose the labeled limit as an open question in Section Six, fourth item of the first arXiv version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75dc098ec52e83fd4c6f5e073fa76df16864e83befd728d2e3fcd6b445a9803a",
+  "repository": "lean4human/L4H-20261211-073354-E0CF-AlmostAllLabeledConvexGeometriesArePrimitive",
+  "reviewer_operation": "site-review-1C-ZP5nWVRRppcPEgm7-sUAa9JRwpXiBzFaXVGjc5G0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors explicitly name the labeled and isomorphism-class variants. The manuscript and target account for every part of the labeled variant, including all positive sizes, one count per distinct family, the convex geometry axioms, primitivity characterized by both shrinkability conditions within the exact size bounds, the positive total count, and the real limit of the primitive count divided by the total count. The fixed edition gives the local shrinkability theorem and finite examples before listing the limit question as open.",
+  "source_digest": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196",
+  "target_id": "proposition"
+}
