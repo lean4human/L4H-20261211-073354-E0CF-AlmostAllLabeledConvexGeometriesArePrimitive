@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073354-E0CF-AlmostAllLabeledConvexGeometriesArePrimitive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, fix the labeled ground set $X_n=\\{0,1,\\ldots,n-1\\}$. Let $c_n$ count all convex geometries on $X_n$, and let $p_n$ count the primitive ones. Each distinct family of convex sets on $X_n$ is counted once, even if two such families are isomorphic. Does the proportion of primitive geometries tend to one?\n$$\\lim_{n\\to\\infty}\\frac{p_n}{c_n}=1\\;?$$",
+          "title": "Are almost all labeled convex geometries primitive?",
+          "value": "This question asks whether a uniformly chosen labeled finite convex geometry is asymptotically almost surely primitive under resolution."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，固定带标号的基集 $X_n=\\{0,1,\\ldots,n-1\\}$。记 $c_n$ 为 $X_n$ 上全部凸几何的个数，$p_n$ 为其中原始凸几何的个数。基集上的凸集族只要不同，就分别计数，即使它们彼此同构。原始凸几何的比例是否趋于一？\n$$\\lim_{n\\to\\infty}\\frac{p_n}{c_n}=1\\;?$$",
+          "title": "几乎所有有标号凸几何都是原始的吗？",
+          "value": "本题询问从固定标号集上的全部凸几何中等概率抽取一个凸几何时，它为原始凸几何的概率是否随基集大小增长而趋于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "Section Six, fourth item, labeled case, printed page twenty-seven",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the labeled question. Their theorem characterizing shrinkable subsets supplies the equivalent primitivity criterion used in the formal statement.",
+        "revision": "a4a732bdde87f5297c68feddbe8fa5c7eaaad63e",
+        "sha256": "db922fc0fa47b3b0e338b1c60c49282763ed07b26427ffe710ab0aa1c6a5a196"
+      },
+      "state": "preparing",
+      "target_digest": "8bb94242773d476f715be446aeed5aa8d3dabd00cd9e50a914a8b837ca974bd6"
+    }
+  }
 }
